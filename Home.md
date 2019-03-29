@@ -31,9 +31,15 @@ iFL4Eclipse use a strictly local graph database server to monitor user activity.
 
 #### Logging graph database server
 
-The plug-in use a Germlin server of [Apache TinkerPop™](http://tinkerpop.apache.org/) graph computing framework for graph databases to store user activity events.
+The plug-in use a Germlin server of [Apache TinkerPop™](http://tinkerpop.apache.org/) graph computing framework for graph databases to store user activity events. Our tool was tested with version 3.4.1.
 
 1. download the Gremlin server from [Apache TinkerPop™](http://tinkerpop.apache.org/)
 1. extract it to a desired location
-1. 
+1. copy (override) configuration files from the newest [release of iFL4Eclips](https://github.com/sed-szeged/iFL4Eclipse/tree/dev/conf/germlin-server)
+1. start Gremlin server: `bin/gremlin-server.bat conf/gremlin-server-neo4j.yaml`
+    + you can choose any other graph database suplier, along it provides way to access it by using the following statement: `traversal().withRemote(DriverRemoteConnection.using("localhost", 8182, "g"))` [implementation](https://github.com/sed-szeged/iFL4Eclipse/blob/dev/org.eclipse.sed.ifl.root/bundles/org.eclipse.sed.ifl/src/org/eclipse/sed/ifl/control/monitor/ActivityMonitorControl.java)
+1. *optionally* you can test the server connection with Gremlin console
+    + [config file for Gremlin console](https://github.com/sed-szeged/iFL4Eclipse/tree/dev/conf/gremlin-console) also aviable
+1. *optionally* if you use [Neo4J](https://neo4j.com/) as an underlying graph database, you can inspect the collected data with [Neo4j Community Edition 3.5.3](https://neo4j.com/download-center/#releases)
+    + [config file for Neo4J server](https://github.com/sed-szeged/iFL4Eclipse/tree/dev/conf/neo4j-server) are aviable
 
